@@ -40,7 +40,6 @@
         input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--glass-border); padding: 14px; color: white; font-family: 'Rajdhani'; font-size: 1rem; outline: none; transition: 0.3s; border-radius: 2px; }
         textarea { resize: vertical; min-height: 80px; }
         
-        /* Modal Styling */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; }
         .modal-content { background: #0a0a0a; border: 1px solid var(--accent); padding: 40px; max-width: 400px; text-align: center; }
         .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
@@ -56,7 +55,6 @@
         .btn-protocol:hover { background: white; color: black; box-shadow: 0 0 30px var(--accent); }
         .avurudu-icon { font-size: 1.2rem; margin: 0 5px; vertical-align: middle; }
 
-        /* Invoice Printing */
         #invoice-template { display: none; background: white; color: black; padding: 50px; font-family: Arial, sans-serif; }
         @media print {
             body * { visibility: hidden; }
@@ -98,9 +96,6 @@
         <p style="font-size: 14px; color: #d00; font-weight: bold;">Advance Payment (20% Video): <span id="inv-adv"></span></p>
         <h2 id="inv-total" style="font-size: 22px; border-top: 2px solid #000; margin-top: 10px; padding-top: 10px;"></h2>
     </div>
-    <div style="margin-top: 80px; font-size: 10px; color: #555; text-align: center; border-top: 1px solid #eee; padding-top: 10px;">
-        Happy Avurudu! Transaction fees (4-5%) have been waived for this intake.
-    </div>
 </div>
 
 <div class="modal-overlay" id="invoiceModal">
@@ -130,6 +125,12 @@
             <div class="full-width"><label>NIC Number*</label><input type="text" id="nic" required></div>
             <div><label>WhatsApp Contact*</label><input type="tel" id="clientPhone" placeholder="07XXXXXXXX" required></div>
             <div><label>Email Address*</label><input type="email" id="clientEmail" required></div>
+            <div class="full-width"><label>Primary Contact Channel*</label>
+                <select id="contactVia" required>
+                    <option value="WhatsApp">WhatsApp (Fastest Response)</option>
+                    <option value="Email">Email Communication</option>
+                </select>
+            </div>
 
             <div class="section-divider">SYSTEM CONFIGURATION (AVURUDU RATES)</div>
             <div class="full-width"><label>Web Architecture Plan</label>
@@ -233,6 +234,7 @@
             nic: document.getElementById('nic').value,
             email: document.getElementById('clientEmail').value,
             phone: document.getElementById('clientPhone').value,
+            contact_via: document.getElementById('contactVia').value,
             plan: document.getElementById('plan').value,
             hosting_needed: document.getElementById('hosting').value,
             boost_imgs: document.getElementById('imgs').value,
