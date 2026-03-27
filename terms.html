@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa | Avurudu Protocol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0202; /* Deep dark red-black */
+            --accent: #ff4d4d; /* Erabadu Red */
+            --accent-glow: #ffd700; /* Festive Gold */
+            --glass: rgba(255, 60, 60, 0.05);
+            --glass-border: rgba(255, 215, 0, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            /* Cyber-Avurudu Background: Radial gradient with a hint of festive warmth */
+            background: radial-gradient(circle at center, #330000 0%, #0a0202 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Background Element (Subtle Oil Lamp Glow) */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: url('https://www.transparentpng.com/download/gold-mandala/flower-gold-mandala-vector-free-3.png');
+            background-size: 40%;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.03;
+            animation: rotate 100s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .confirm-container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(40px);
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 0 50px rgba(255, 77, 77, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Orbitron';
+            font-size: 1.6rem;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--accent-glow);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--accent);
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .terms-content {
+            width: 100%;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            overflow-y: scroll;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Custom Scrollbar */
+        .terms-content::-webkit-scrollbar { width: 4px; }
+        .terms-content::-webkit-scrollbar-thumb { background: var(--accent-glow); }
+
+        .terms-content h3 { 
+            color: var(--accent-glow); 
+            margin-bottom: 15px; 
+            font-size: 1rem; 
+            border-bottom: 1px solid var(--accent); 
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .terms-content p { margin-bottom: 15px; }
+        .note { font-size: 0.8rem; color: var(--accent-glow); font-style: italic; opacity: 0.8; }
+
+        .terms-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-glow);
+        }
+
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .btn {
+            padding: 18px;
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        #nextBtn {
+            opacity: 0.2;
+            pointer-events: none;
+            border-color: var(--accent-glow);
+            color: var(--accent-glow);
+        }
+
+        #nextBtn.active {
+            opacity: 1;
+            pointer-events: auto;
+            background: linear-gradient(90deg, #ff4d4d, #ffd700);
+            color: black;
+            font-weight: 900;
+            border: none;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-download:hover { background: rgba(255, 215, 0, 0.1); color: var(--accent-glow); }
+
+        @media (max-width: 600px) {
+            .btn-group { grid-template-columns: 1fr; }
+            h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confirm-container">
+        <h1>NEW YEAR PROTOCOL</h1>
+        <p class="subtitle">NEXA // AVURUDU EDITION 2026</p>
+
+        <div class="terms-content">
+            <h3>SERVICE GUIDELINES</h3>
+            <p>1. Payments are handled via direct bank transactions (LKR) following local banking protocols.</p>
+            <p>2. Official communication is maintained via WhatsApp or Email for full project traceability.</p>
+            <p>3. A system concept discussion will be held to align your vision with Nexa's development standards.</p>
+            <p>4. Frequent progress transmissions (visual screenshots) will be shared throughout the build phase.</p>
+            <p>5. Upon project settlement, the master ZIP repository of your website will be fully released.</p>
+            <p>6. Nexa provides basic documentation for core updates (footers/copy) to ensure client independence.</p>
+            <p>7. Aftercare support is tied directly to your selected Service Tier (Air, Pro, or Ultra).</p>
+            <p>8. Hosting setup and domain mapping services are available for a modular extra fee.</p>
+            <p class="note">[Note: Third-party server/domain renewal costs are the responsibility of the client.]</p>
+            <p>9. A digitized invoice is provided immediately upon final settlement of the acquisition.</p>
+            <p>10. Final payment is mandatory following the verification of the completed development screenshots.</p>
+        </div>
+
+        <div class="terms-flex" onclick="document.getElementById('termsCheck').click()">
+            <input type="checkbox" id="termsCheck">
+            <label for="termsCheck">I accept the Nexa Protocol for the New Year</label>
+        </div>
+
+        <div class="btn-group">
+            <a href="t&c.pdf" download class="btn btn-download">Download Terms</a>
+            <button id="nextBtn" class="btn" onclick="proceed()">Begin Ascension</button>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('termsCheck');
+        const nextBtn = document.getElementById('nextBtn');
+
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                nextBtn.classList.add('active');
+            } else {
+                nextBtn.classList.remove('active');
+            }
+        });
+
+        // Prevent double-toggle
+        document.getElementById('termsCheck').onclick = function(e) {
+            e.stopPropagation();
+        }
+
+        function proceed() {
+            window.location.href = "intake.html";
+        }
+    </script>
+</body>
+</html>

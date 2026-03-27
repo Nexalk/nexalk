@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Nexa | Premium Web Design & Marketing</title>
+ <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Maname&display=swap" rel="stylesheet">
+ <style>
+ :root {
+ --bg: #02040a;
+ --accent: #ffdb4d; /* Avurudu Gold */
+ --accent-glow: #ff4500; /* Erabadu Orange-Red */
+ --glass: rgba(255, 255, 255, 0.03);
+ --glass-border: rgba(255, 255, 255, 0.08);
+ --text-dim: #a0a0a0;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+ background: var(--bg);
+ color: white;
+ font-family: 'Rajdhani', sans-serif;
+ overflow-x: hidden;
+ line-height: 1.6;
+ }
+
+ /* --- SOLAR GLOW BACKGROUND --- */
+ .mesh-bg {
+ position: fixed;
+ top: 0; left: 0; width: 100%; height: 100%;
+ z-index: -1;
+ background: radial-gradient(circle at 50% 50%, #1a1000 0%, #02040a 100%);
+ }
+ .glow-orb {
+ position: absolute;
+ width: 80vw; height: 80vh;
+ background: radial-gradient(circle, rgba(255, 219, 77, 0.12) 0%, transparent 70%);
+ top: -20%; right: -10%;
+ filter: blur(100px);
+ animation: drift 15s infinite alternate ease-in-out;
+ }
+ @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-10%, 10%); } }
+
+ /* --- NAVIGATION --- */
+ nav {
+ position: fixed;
+ top: 0; width: 100%;
+ padding: 0 5%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ z-index: 2000;
+ backdrop-filter: blur(25px);
+ border-bottom: 1px solid var(--glass-border);
+ background: rgba(0, 0, 0, 0.8);
+ height: 80px;
+}
+ .logo-container { cursor: pointer; height: 100%; display: flex; align-items: center; transition: 0.4s; }
+ .logo-img { height: 60px; filter: drop-shadow(0 0 10px rgba(255, 219, 77, 0.2)); }
+ .logo-container:hover { transform: scale(1.05); }
+
+ .nav-links { display: flex; gap: 40px; }
+ .nav-links a {
+ text-decoration: none; color: white; font-size: 0.8rem;
+ text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; transition: 0.3s;
+ }
+ .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+ .page { display: none; padding-top: 120px; animation: fadeIn 0.8s forwards; }
+ .page.active { display: block; }
+ .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+ @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+ /* --- HERO (FIXED HEIGHT) --- */
+ .hero { 
+    height: 70vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+ }
+ .sinhala-greet { 
+    font-family: "Maname", serif; /* Swapped Font */
+    font-size: 2.2rem; 
+    color: var(--accent); 
+    margin-bottom: 8px; 
+    font-weight: 700; 
+ }
+ .hero-title {
+ font-family: 'Orbitron';
+ font-size: clamp(3rem, 10vw, 6rem);
+ line-height: 1.1;
+ margin-bottom: 20px;
+ background: linear-gradient(90deg, #fff 0%, var(--accent) 50%, var(--accent-glow) 100%);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ }
+ .hero-sub { font-size: 0.9rem; letter-spacing: 10px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 40px; }
+
+ /* --- FEATURE CARDS --- */
+ .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 80px 0; }
+ .feat-card {
+ background: var(--glass);
+ border: 1px solid var(--glass-border);
+ padding: 40px; border-radius: 20px; transition: 0.4s;
+ }
+ .feat-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+ .feat-card h3 { font-family: 'Orbitron'; font-size: 1rem; margin-bottom: 15px; color: var(--accent); }
+
+ /* --- PRICING --- */
+ .tier-box {
+ background: var(--glass); border: 1px solid var(--glass-border);
+ padding: 40px; display: grid; grid-template-columns: 200px 1fr 200px;
+ align-items: center; border-radius: 15px; margin-bottom: 20px; transition: 0.3s;
+ }
+ .tier-box:hover { border-color: var(--accent); background: rgba(255, 219, 77, 0.03); }
+ .tier-price { font-family: 'Orbitron'; font-size: 1.8rem; text-align: right; color: var(--accent); }
+ .old-price { font-size: 0.9rem; text-decoration: line-through; opacity: 0.4; display: block; color: #fff; }
+ .avurudu-badge { font-size: 0.6rem; color: var(--accent-glow); letter-spacing: 1px; font-weight: 700; }
+
+ .btn-giant {
+ background: white; color: black; font-family: 'Orbitron'; font-weight: 900;
+ padding: 25px 80px; font-size: 1rem; border: none; cursor: pointer; letter-spacing: 5px; border-radius: 50px;
+ transition: 0.4s; text-decoration: none; display: inline-block;
+ box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+ }
+ .btn-giant:hover { transform: scale(1.05); background: var(--accent); }
+
+ /* --- IDENTITY LAYOUT --- */
+ .identity-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; margin-top: 50px; }
+ .about-box { background: var(--glass); padding: 50px; border-radius: 30px; border: 1px solid var(--glass-border); }
+ .founder-msg { border-left: 3px solid var(--accent); padding-left: 30px; margin-top: 40px; font-style: italic; }
+ .contact-item {
+ background: var(--glass); border: 1px solid var(--glass-border);
+ padding: 30px; border-radius: 20px; transition: 0.3s;
+ text-decoration: none; color: white; display: block; margin-bottom: 20px;
+ }
+ .contact-item:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+ @media (max-width: 900px) {
+    .tier-box { grid-template-columns: 1fr; text-align: center; }
+    .tier-price { text-align: center; margin-top: 20px; }
+    .identity-layout { grid-template-columns: 1fr; }
+ }
+ </style>
+</head>
+<body>
+ <div class="mesh-bg"><div class="glow-orb"></div></div>
+ 
+ <nav>
+ <div class="logo-container" onclick="showPage('home')">
+ <img src="./files/logo.png" alt="NEXA" class="logo-img">
+ </div>
+ <div class="nav-links">
+ <a href="#home" onclick="showPage('home')">Home</a>
+ <a href="#plans" onclick="showPage('plans')">Systems</a>
+ <a href="#identity" onclick="showPage('identity')">Identity</a>
+ </div>
+</nav>
+
+ <div id="home" class="page active">
+ <div class="container">
+ <section class="hero">
+ <p class="sinhala-greet">සුභ අලුත් අවුරුද්දක් වේවා!</p>
+ <h1 class="hero-title">ENGINEERING<br>THE FUTURE</h1>
+ <p class="hero-sub">Digital Web Architects // Avurudu Protocol</p>
+ <button class="btn-giant" onclick="showPage('plans')">EXPLORE SYSTEMS</button>
+ </section>
+
+ <div class="feat-grid">
+ <div class="feat-card">
+ <h3>01 // ARCHITECTURE</h3>
+ <p>Hand-coded, high-performance logic. We skip templates to build a digital core that belongs solely to your brand.</p>
+ </div>
+ <div class="feat-card">
+ <h3>02 // AESTHETICS</h3>
+ <p>Modern visual storytelling through glassmorphism and fluid motion. Elevate your presence above the market average.</p>
+ </div>
+ <div class="feat-card">
+ <h3>03 // AMPLIFICATION</h3>
+ <p>Integrated social marketing modules designed to synchronize your website's launch with viral content architecture.</p>
+ </div>
+ </div>
+
+ <div style="text-align: center; margin-bottom: 60px;">
+    <p style="letter-spacing: 5px; color: var(--accent); font-size: 0.8rem;">// CLIENT VOICES</p>
+ </div>
+
+ <div class="feat-grid" style="margin-top:0;">
+ <div class="feat-card" style="text-align: center;">
+ <div style="color: var(--accent); margin-bottom:10px;">★★★★★</div>
+ <p>"The symmetry and attention to detail Nexa provided for our landing page was beyond expectation."</p>
+ <small style="display:block; margin-top:15px; letter-spacing:3px;">MR. DILLON</small>
+ </div>
+ <div class="feat-card" style="text-align: center;">
+ <div style="color: var(--accent); margin-bottom:10px;">★★★★★</div>
+ <p>"Incredible motion assets. Our brand identity feels years ahead of the current market."</p>
+ <small style="display:block; margin-top:15px; letter-spacing:3px;">MR. SAYURU</small>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div id="plans" class="page">
+ <div class="container">
+ <div style="text-align:center; margin-bottom: 60px;">
+ <h2 style="font-family:'Orbitron'; font-size:3rem; letter-spacing:10px;">SYSTEMS</h2>
+ <p style="color:var(--accent); letter-spacing:5px; font-size:0.8rem;">NEW YEAR ACQUISITION OFFERS LIVE</p>
+ </div>
+ 
+ <div class="tier-box">
+ <div><h3 style="font-family:'Orbitron';">AIR</h3></div>
+ <div><ul style="list-style:none; font-size:0.9rem; color:var(--text-dim);"><li>• 1-2 Pages Architecture</li><li>• Content Upload & Social Links</li><li>• 6-7 Day Delivery</li></ul></div>
+ <div class="tier-price">
+    <span class="old-price">LKR 5,200</span>
+    LKR 4,800
+    <span class="avurudu-badge">0% TRANSACTION FEE</span>
+ </div>
+ </div>
+
+ <div class="tier-box" style="border-color: var(--accent);">
+ <div><h3 style="font-family:'Orbitron';">PRO</h3></div>
+ <div><ul style="list-style:none; font-size:0.9rem; color:var(--text-dim);"><li>• 3-6 Full Page System</li><li>• Payment Integration</li><li>• 14-18 Day Delivery</li></ul></div>
+ <div class="tier-price">
+    <span class="old-price">LKR 9,300</span>
+    LKR 7,500
+    <span class="avurudu-badge">0% TRANSACTION FEE</span>
+ </div>
+ </div>
+
+ <div class="tier-box">
+ <div><h3 style="font-family:'Orbitron';">ULTRA</h3></div>
+ <div><ul style="list-style:none; font-size:0.9rem; color:var(--text-dim);"><li>• 8-10 Complex Web App</li><li>• Full E-com Facility</li><li>• 20-28 Day Delivery</li><li>• May use limited backend</li></ul></div>
+ <div class="tier-price">
+    <span class="old-price">LKR 14,500</span>
+    LKR 12,000
+    <span class="avurudu-badge">0% TRANSACTION FEE</span>
+ </div>
+ </div>
+
+ <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:40px;">
+    <div style="background:var(--glass); border:1px solid var(--glass-border); padding:30px; border-radius:15px;">
+        <h3 style="font-family:'Orbitron'; color:var(--accent); font-size:0.9rem;">SOCIAL: IMAGE</h3>
+        <p style="font-size:0.8rem; opacity:0.6;">Instagram Resolution | Max 3 per work</p>
+        <p style="margin-top:10px;"><span style="text-decoration:line-through; opacity:0.4; font-size:0.8rem;">LKR 1,500</span> <b> LKR 500 /IMG</b></p>
+    </div>
+    <div style="background:var(--glass); border:1px solid var(--glass-border); padding:30px; border-radius:15px;">
+        <h3 style="font-family:'Orbitron'; color:var(--accent); font-size:0.9rem;">SOCIAL: VIDEO</h3>
+        <p style="font-size:0.8rem; opacity:0.6;">9:16 VERTICAL | 16:9 HORIZONTAL | Max 50s | Max 3 Per Work</p>
+        <p style="margin-top:10px;"><span style="text-decoration:line-through; opacity:0.4; font-size:0.8rem;">LKR 5,000</span> <b> LKR 4,000 /VID</b></p>
+    </div>
+ </div>
+
+ <div class="tier-box" style="margin-top:20px; grid-template-columns: 1fr auto;">
+    <div>
+        <h4 style="font-family:'Orbitron';">HOSTING SETUP</h4>
+        <p style="font-size:0.8rem; color:var(--text-dim);">Technical deployment to server (Excludes hosting costs)</p>
+    </div>
+    <div class="tier-price" style="font-size:1.2rem;">LKR 1,000</div>
+ </div>
+
+ <div style="text-align: center; margin: 80px 0;">
+    <a href="terms.html" class="btn-giant">START PROJECT</a>
+ </div>
+ </div>
+ </div>
+
+ <div id="identity" class="page">
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 60px;">
+            <h2 style="font-family:'Orbitron'; font-size:3rem; letter-spacing:10px;">IDENTITY</h2>
+            <p style="color:var(--accent); letter-spacing:5px; font-size:0.8rem;">THE ARCHITECTS BEHIND THE CODE</p>
+        </div>
+
+        <div class="identity-layout">
+            <div class="about-box">
+                <h3 style="font-family:'Orbitron'; margin-bottom:20px;">WHO IS NEXA?</h3>
+                <p>Nexa is a premium digital development agency specializing in hand-coded, high-performance web architecture. We move away from generic templates to provide businesses and creators with unique platforms.</p>
+                <div class="founder-msg">
+                    <p>"Our mission is to bridge the gap between high-end digital art and functional business logic. <b>Happy Avurudu to all our partners and clients!</b>"</p>
+                    <h4 style="margin-top:20px; font-family:'Orbitron'; font-size:0.8rem; letter-spacing:3px;">M.T.S. DAMSARA — FOUNDER, CEO</h4>
+                </div>
+            </div>
+            <div class="contact-methods">
+                <a href="https://wa.me/94707049018" target="_blank" class="contact-item">
+                    <h4 style="color:var(--accent); letter-spacing:2px;">WHATSAPP</h4>
+                    <p style="margin-top:10px; font-family:'Orbitron';">+94 70 704 9018</p>
+                </a>
+                <div class="contact-item">
+                    <h4 style="color:var(--accent); letter-spacing:2px;">EMAIL</h4>
+                    <p style="margin-top:10px; font-family:'Orbitron'; font-size:0.8rem;">nexa_dev@outlook.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+ <footer>
+    <div style="text-align:center; padding: 80px 0; border-top: 1px solid var(--glass-border); margin-top: 100px;">
+        <p style="font-size: 0.6rem; letter-spacing: 5px; opacity: 0.3;">EST. 2026 // HAND-CODED IN SRI LANKA // © NEXA </p>
+    </div>
+ </footer>
+
+ <script>
+ function showPage(pageId) {
+ document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ document.getElementById(pageId).classList.add('active');
+ window.scrollTo(0,0);
+ }
+ </script>
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

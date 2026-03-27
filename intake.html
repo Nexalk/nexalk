@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa | Avurudu Intake Protocol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){ emailjs.init("BzGuTCprdK6a4Zbsb"); })();
+    </script>
+    <style>
+        :root {
+            --bg: #02040a;
+            --accent: #ff3333; /* Avurudu Red */
+            --accent-glow: #ffdb4d; /* Avurudu Gold */
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(0, 0, 0, 0.5);
+            --error: #ff3e3e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg); color: white; font-family: 'Rajdhani', sans-serif;
+            display: flex; justify-content: center; padding: 40px 15px; min-height: 100vh;
+            background: radial-gradient(circle at top, #2b0505 0%, #02040a 100%);
+        }
+        .protocol-container {
+            width: 100%; max-width: 800px; background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 40px 30px; backdrop-filter: blur(40px); border-radius: 4px; box-shadow: 0 0 50px rgba(255, 51, 51, 0.1);
+        }
+        .status-bar { display: flex; justify-content: space-between; font-family: 'Orbitron'; font-size: 0.55rem;
+            letter-spacing: 2px; color: var(--accent-glow); margin-bottom: 30px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; align-items: center; }
+        .header { margin-bottom: 35px; text-align: center; }
+        .header h1 { font-family: 'Orbitron'; font-size: 1.6rem; letter-spacing: 6px; color: #fff; text-transform: uppercase; }
+        .header p { font-size: 0.75rem; letter-spacing: 3px; color: var(--accent); margin-top: 5px; font-weight: bold; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; color: #888; }
+        input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--glass-border); padding: 14px; color: white; font-family: 'Rajdhani'; font-size: 1rem; outline: none; transition: 0.3s; border-radius: 2px; }
+        textarea { resize: vertical; min-height: 80px; }
+        
+        /* Modal Styling */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #0a0a0a; border: 1px solid var(--accent); padding: 40px; max-width: 400px; text-align: center; }
+        .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .btn-modal { padding: 12px; font-family: 'Orbitron'; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: white; transition: 0.3s; font-size: 0.8rem; }
+        .btn-modal:hover { background: var(--accent); color: black; }
+
+        .section-divider { grid-column: 1 / -1; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--glass-border); font-family: 'Orbitron'; font-size: 0.7rem; letter-spacing: 3px; color: var(--accent-glow); }
+        .price-engine { margin-top: 40px; padding: 25px; border: 1px solid var(--accent); background: rgba(255, 51, 51, 0.05); border-radius: 4px; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; color: #aaa; }
+        .total-display { font-family: 'Orbitron'; font-size: 1.8rem; color: var(--accent-glow); margin-top: 15px; text-align: right; }
+        .advance-tag { color: var(--accent-glow); font-size: 0.8rem; text-align: right; margin-top: 5px; font-style: italic; }
+        .btn-protocol { width: 100%; padding: 22px; background: var(--accent); border: none; color: white; font-family: 'Orbitron'; font-weight: 900; cursor: pointer; margin-top: 30px; transition: 0.4s; letter-spacing: 5px; text-transform: uppercase; border-radius: 2px; }
+        .btn-protocol:hover { background: white; color: black; box-shadow: 0 0 30px var(--accent); }
+        .avurudu-icon { font-size: 1.2rem; margin: 0 5px; vertical-align: middle; }
+
+        /* Invoice Printing */
+        #invoice-template { display: none; background: white; color: black; padding: 50px; font-family: Arial, sans-serif; }
+        @media print {
+            body * { visibility: hidden; }
+            #invoice-template, #invoice-template * { visibility: visible; }
+            #invoice-template { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
+        }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div id="invoice-template">
+    <div style="border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="font-size: 24px; margin: 0;">NEXA DIGITAL SOLUTIONS</h1>
+            <p style="font-size: 11px;">AVURUDU SPECIAL INVOICE // SRI LANKA NODE</p>
+        </div>
+        <div style="text-align: right;">
+            <p id="inv-date" style="margin:0;"></p>
+        </div>
+    </div>
+    <div style="margin-bottom: 30px; font-size: 14px; line-height: 1.6;">
+        <p><strong>CLIENT:</strong> <span id="inv-name"></span></p>
+        <p><strong>NIC:</strong> <span id="inv-nic"></span></p>
+        <p><strong>ADDRESS:</strong> <span id="inv-address"></span></p>
+        <p><strong>CONTACT:</strong> <span id="inv-phone"></span></p>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <thead>
+            <tr style="background: #f0f0f0;">
+                <th style="padding: 10px; border: 1px solid #000; text-align: left;">SERVICE DESCRIPTION</th>
+                <th style="padding: 10px; border: 1px solid #000; text-align: right;">AMOUNT</th>
+            </tr>
+        </thead>
+        <tbody id="inv-items"></tbody>
+    </table>
+    <div style="text-align: right;">
+        <p style="font-size: 14px;">Gross Total: <span id="inv-subtotal"></span></p>
+        <p style="font-size: 14px; color: #d00; font-weight: bold;">Advance Payment (20% Video): <span id="inv-adv"></span></p>
+        <h2 id="inv-total" style="font-size: 22px; border-top: 2px solid #000; margin-top: 10px; padding-top: 10px;"></h2>
+    </div>
+    <div style="margin-top: 80px; font-size: 10px; color: #555; text-align: center; border-top: 1px solid #eee; padding-top: 10px;">
+        Happy Avurudu! Transaction fees (4-5%) have been waived for this intake.
+    </div>
+</div>
+
+<div class="modal-overlay" id="invoiceModal">
+    <div class="modal-content">
+        <h3 style="font-family: 'Orbitron'; margin-bottom: 15px; color: var(--accent-glow);">INVOICE PROTOCOL</h3>
+        <p style="font-size: 0.85rem; color: #ccc;">Would you like to generate and save your Avurudu Special invoice before transmission?</p>
+        <div class="modal-btns">
+            <button class="btn-modal" onclick="submitFinal(true)">YES</button>
+            <button class="btn-modal" onclick="submitFinal(false)">NO</button>
+        </div>
+    </div>
+</div>
+
+<div class="protocol-container">
+    <div class="status-bar"><span>UPLINK: ACTIVE</span><span>NODE: AVURUDU OFFERS LIVE</span></div>
+    <div class="header">
+        <h1>INTAKE PROTOCOL</h1>
+        <p><span class="avurudu-icon">☀️</span> AVURUDU SPECIAL EDITION <span class="avurudu-icon">🐦</span></p>
+    </div>
+
+    <form id="purchaseForm">
+        <div class="form-grid">
+            <div><label>Salutation*</label><select id="title" required><option value="Mr.">Mr.</option><option value="Mrs.">Mrs.</option><option value="Ms.">Ms.</option></select></div>
+            <div><label>Age*</label><input type="number" id="clientAge" min="14" max="100" required></div>
+            <div class="full-width"><label>Full Name with Initials*</label><input type="text" id="clientName" placeholder="J.D. Perera" required></div>
+            <div class="full-width"><label>Physical Address*</label><textarea id="clientAddress" required></textarea></div>
+            <div class="full-width"><label>NIC Number*</label><input type="text" id="nic" required></div>
+            <div><label>WhatsApp Contact*</label><input type="tel" id="clientPhone" placeholder="07XXXXXXXX" required></div>
+            <div><label>Email Address*</label><input type="email" id="clientEmail" required></div>
+
+            <div class="section-divider">SYSTEM CONFIGURATION (AVURUDU RATES)</div>
+            <div class="full-width"><label>Web Architecture Plan</label>
+            <select id="plan" onchange="calculate()">
+                <option value="NONE">None (Marketing Modules Only)</option>
+                <option value="AIR">AIR SYSTEM (LKR 4,800 - NO FEE)</option>
+                <option value="PRO">PRO SYSTEM (LKR 7,500 - NO FEE)</option>
+                <option value="ULTRA">ULTRA SYSTEM (LKR 12,000 - NO FEE)</option>
+            </select></div>
+
+            <div class="full-width"><label>Hosting Support (+1,000)</label>
+            <select id="hosting" onchange="calculate()">
+                <option value="NO">No, I will handle it independently</option>
+                <option value="YES">Yes, assist with deployment.</option>
+            </select></div>
+
+            <div class="section-divider">AMPLIFICATION MODULES <span class="avurudu-icon">🌺</span></div>
+            <div><label>Images (500 ea.)</label><input type="number" id="imgs" min="0" max="3" value="0" oninput="calculate()"></div>
+            <div><label>Videos (4,000 ea.)</label><input type="number" id="vids" min="0" max="4" value="0" oninput="handleVideoChange(this.value)"></div>
+        </div>
+
+        <div id="vidFields" class="form-grid full-width" style="margin-top:15px;"></div>
+
+        <div class="price-engine">
+            <div id="breakdown"></div>
+            <div class="total-display" id="totalDisplay">LKR 0.00</div>
+            <div id="advanceDisplay" class="advance-tag"></div>
+            <div style="font-size:0.7rem; color:var(--accent-glow); margin-top:10px; text-align:center; border-top: 1px solid rgba(255,255,255,0.1); padding-top:10px;">
+                * HAPPY AVURUDU: ALL TRANSACTION FEES WAIVED (0%) *
+            </div>
+        </div>
+        <button type="submit" class="btn-protocol" id="submitBtn">CONFIRM ACQUISITION</button>
+    </form>
+</div>
+
+<script>
+    const planCosts = { AIR: 4800, PRO: 7500, ULTRA: 12000, NONE: 0 };
+    let currentCalc = { items: [], total: 0, advance: 0 };
+
+    function formatLKR(val) {
+        return "LKR " + val.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calculate() {
+        const planKey = document.getElementById('plan').value;
+        const imgCount = parseInt(document.getElementById('imgs').value) || 0;
+        const vidCount = parseInt(document.getElementById('vids').value) || 0;
+        const host = document.getElementById('hosting').value === "YES";
+
+        let pT = planCosts[planKey];
+        let iT = imgCount * 500;
+        let vT = vidCount * 4000;
+        let hF = host ? 1000 : 0;
+
+        let grand = pT + iT + vT + hF;
+        let adv = vT * 0.20; 
+
+        currentCalc.items = [];
+        let html = '';
+        if(pT > 0) { html += `<div class="summary-row"><span>${planKey} Architecture:</span><span>${formatLKR(pT)}</span></div>`; currentCalc.items.push({d: planKey + " Architecture", p: pT}); }
+        if(iT > 0) { html += `<div class="summary-row"><span>Image Modules:</span><span>${formatLKR(iT)}</span></div>`; currentCalc.items.push({d: "Image Modules", p: iT}); }
+        if(vT > 0) { html += `<div class="summary-row"><span>Video Modules:</span><span>${formatLKR(vT)}</span></div>`; currentCalc.items.push({d: "Video Modules", p: vT}); }
+        if(host) { html += `<div class="summary-row"><span>Hosting Setup:</span><span>${formatLKR(1000)}</span></div>`; currentCalc.items.push({d: "Hosting Setup", p: 1000}); }
+        
+        document.getElementById('breakdown').innerHTML = html;
+        document.getElementById('totalDisplay').innerText = formatLKR(grand);
+
+        if(adv > 0) {
+            document.getElementById('advanceDisplay').innerText = `- ${formatLKR(adv)} (Required Advance for Video)`;
+        } else { document.getElementById('advanceDisplay').innerText = ""; }
+
+        currentCalc.total = grand;
+        currentCalc.advance = adv;
+        return (planKey !== "NONE" || imgCount > 0 || vidCount > 0);
+    }
+
+    function handleVideoChange(v) {
+        const c = document.getElementById('vidFields'); c.innerHTML = '';
+        for(let i=1; i<=Math.min(v,4); i++) c.innerHTML += `<div><label>V${i} Secs</label><input type="number" class="vid-dur" required></div>`;
+        calculate();
+    }
+
+    document.getElementById('purchaseForm').onsubmit = function(e) {
+        e.preventDefault();
+        if(!calculate()) return alert("Select at least one service.");
+        document.getElementById('invoiceModal').style.display = 'flex';
+    };
+
+    async function submitFinal(wantsInv) {
+        document.getElementById('invoiceModal').style.display = 'none';
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = "UPLINKING..."; btn.disabled = true;
+
+        const vidDurations = Array.from(document.querySelectorAll('.vid-dur')).map((i, idx) => `V${idx+1}: ${i.value}s`).join(', ');
+        
+        const formData = {
+            name: document.getElementById('clientName').value,
+            title: document.getElementById('title').value,
+            age: document.getElementById('clientAge').value,
+            address: document.getElementById('clientAddress').value,
+            nic: document.getElementById('nic').value,
+            email: document.getElementById('clientEmail').value,
+            phone: document.getElementById('clientPhone').value,
+            plan: document.getElementById('plan').value,
+            hosting_needed: document.getElementById('hosting').value,
+            boost_imgs: document.getElementById('imgs').value,
+            boost_vids: document.getElementById('vids').value,
+            vid_durations: vidDurations || "None",
+            total_cost: formatLKR(currentCalc.total),
+            advance_amt: formatLKR(currentCalc.advance),
+            country: "Sri Lanka Node (Avurudu Edition) 🇱🇰"
+        };
+
+        if(wantsInv) {
+            document.getElementById('inv-date').innerText = new Date().toLocaleDateString();
+            document.getElementById('inv-name').innerText = formData.title + " " + formData.name;
+            document.getElementById('inv-address').innerText = formData.address;
+            document.getElementById('inv-nic').innerText = formData.nic;
+            document.getElementById('inv-phone').innerText = formData.phone;
+            document.getElementById('inv-subtotal').innerText = formatLKR(currentCalc.total);
+            document.getElementById('inv-adv').innerText = formatLKR(currentCalc.advance);
+            document.getElementById('inv-total').innerText = "BALANCE DUE: " + formatLKR(currentCalc.total - currentCalc.advance);
+
+            let rows = '';
+            currentCalc.items.forEach(i => {
+                rows += `<tr><td style="padding:10px; border:1px solid #000;">${i.d}</td><td style="padding:10px; border:1px solid #000; text-align:right;">${formatLKR(i.p)}</td></tr>`;
+            });
+            document.getElementById('inv-items').innerHTML = rows;
+            window.print();
+        }
+
+        emailjs.send('nexa_sl_26', 'Nexa_Order_Incoming', formData)
+        .then(() => emailjs.send('nexa_sl_26', 'Nexa_Order_Confirmation', formData))
+        .then(() => {
+            window.location.href = `sub_order.html?name=${encodeURIComponent(formData.name)}&title=${encodeURIComponent(formData.title)}`;
+        })
+        .catch((err) => {
+            alert("Transmission Error. Check your internet connection.");
+            btn.disabled = false;
+            btn.innerText = "RETRY UPLINK";
+        });
+    }
+
+    calculate();
+</script>
+</body>
+</html>
